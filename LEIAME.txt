@@ -1,0 +1,39 @@
+# CINELOG - Catálogo de Filmes
+
+Equipe:
+- César Guimaraes Araujo
+- Kaio César Nunes
+
+## Funcionalidades
+1. Pesquisar filmes pelo nome.
+2. Filtrar filmes por gênero.
+3. Visualizar capa, título e ano de lançamento.
+4. Consultar sinopse e detalhes de um filme.
+5. Cadastrar novos filmes.
+6. Editar informações dos filmes cadastrados.
+7. Adicionar, substituir ou remover a imagem da capa.
+8. Excluir filmes do catálogo.
+9. Marcar filmes como destaque.
+
+## Como executar
+Abra o arquivo `index.html` em um navegador. É necessário ter conexão com a internet para carregar o Bootstrap pelo CDN.
+
+Para adicionar um filme, acesse a opção de cadastro, preencha as informações do filme, selecione uma imagem que pode ser baixada ou um link da web e clique em
+"Adicionar Filme". Após o cadastro, você será direcionado a página de edição.
+Editando um filme você pode alterar as informações desejadas, como título, ano, gênero, sinopse ou imagem. Depois clique em "Salvar alterações" e as alterações
+serão salvas.
+Excluir um filme, basta ir na página inicial e clicar na opção "Excluir filme". Confirme a exclusão e ele será removido permanentemente do catálogo.
+
+Os filmes cadastrados e as alterações ficam salvos no `localStorage` do navegador utilizado. O projeto é uma demonstração front-end: os dados não são enviados
+para um servidor e não são compartilhados entre navegadores ou computadores.
+
+
+
+## Organização dos arquivos JavaScript
+- `dados.js`: lista inicial de filmes e gêneros.
+- `armazenamento.js`: leitura, gravação e busca no localStorage.
+- `catalogo.js`: criação e exibição dos cards.
+- `filtros.js`: pesquisa por nome e filtro por gênero.
+- `formulario.js`: validação e cadastro de filmes.
+- `edicao.js`: edição dos dados e das imagens.
+- `detalhes.js`: exibição dos detalhes do filme.

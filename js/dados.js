@@ -1,5 +1,4 @@
-// dados.js - Camada de dados do catálogo de filmes, os filmes ficam salvos no localStorage do navegador.
-// na primeira visita, sao carregados os filmes iniciais.
+// dados dos filmes para cartazes
  
 const CHAVE_FILMES = "catalogo_filmes";
  
@@ -13,7 +12,7 @@ const GENEROS = [
   { id: "ficcao",   nome: "Ficção Científica" }
 ];
  
-/* filmes iniciais.*/
+// filmes iniciais
 const FILMES_INICIAIS = [
   { id: 1,  titulo: "Mad Max: Estrada da Fúria", ano: 2015, genero: "acao",
     sinopse: "Em um deserto pós-apocalíptico, uma guerreira foge de um tirano levando um grupo de mulheres, e um andarilho solitário acaba se juntando à fuga.",
@@ -42,101 +41,5 @@ const FILMES_INICIAIS = [
 ];
  
 // funções
- 
-function lerStorage() {
-  try {
-    const texto = localStorage.getItem(CHAVE_FILMES);
-    if (texto === null) return null;
-    return JSON.parse(texto);
-  } catch (erro) {
-    console.error("Erro ao ler os filmes:", erro);
-    return null;
-  }
-}
- 
-function gravarStorage(filmes) {
-  try {
-    localStorage.setItem(CHAVE_FILMES, JSON.stringify(filmes));
-    return true;
-  } catch (erro) {
-    console.error("Erro ao salvar os filmes:", erro);
-    return false;
-  }
-}
- 
-// Retorna todos os filmes
-function listarFilmes() {
-  let filmes = lerStorage();
-  if (filmes === null) {
-    filmes = FILMES_INICIAIS;
-    gravarStorage(filmes);
-  }
-  return filmes;
-}
- 
-// retorna um filme pelo id
-function buscarFilmePorId(id) {
-  return listarFilmes().find(f => f.id === Number(id)) || null;
-}
- 
-// retorna generos
-function listarGeneros() {
-  return GENEROS;
-}
- 
-// retorna o nome de um genero a partir do id
-function nomeDoGenero(idGenero) {
-  const g = GENEROS.find(g => g.id === idGenero);
-  return g ? g.nome : idGenero;
-}
- 
-// retorna destaque
-function listarDestaques() {
-  return listarFilmes().filter(f => f.destaque);
-}
- 
-// Pesquisa por nome e/ou gênero
-function pesquisarFilmes(texto = "", genero = "") {
-  const busca = texto.trim().toLowerCase();
-  return listarFilmes().filter(f => {
-    const bateNome = f.titulo.toLowerCase().includes(busca);
-    const bateGenero = genero === "" || f.genero === genero;
-    return bateNome && bateGenero;
-  });
-}
- 
-// funções do admin
- 
-// cadastra ou edita um filme.
-function salvarFilme(filme) {
-  const filmes = listarFilmes();
- 
-  if (filme.id) {
-    const pos = filmes.findIndex(f => f.id === Number(filme.id));
-    if (pos !== -1) {
-      filmes[pos] = { ...filme, id: Number(filme.id), ano: Number(filme.ano) };
-      gravarStorage(filmes);
-      return filmes[pos];
-    }
-  }
- 
-  const proximoId = filmes.length > 0 ? Math.max(...filmes.map(f => f.id)) + 1 : 1;
-  const novo = { ...filme, id: proximoId, ano: Number(filme.ano) };
-  filmes.push(novo);
-  gravarStorage(filmes);
-  return novo;
-}
- 
-// remove um filme pelo id
-function removerFilme(id) {
-  const filmes = listarFilmes();
-  const restantes = filmes.filter(f => f.id !== Number(id));
-  if (restantes.length === filmes.length) return false;
-  gravarStorage(restantes);
-  return true;
-}
- 
-// apaga tudo e volta aos filmes iniciais
-function restaurarFilmesIniciais() {
-  gravarStorage(FILMES_INICIAIS);
-}
+
+
