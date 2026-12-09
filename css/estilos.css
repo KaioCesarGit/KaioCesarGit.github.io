@@ -1,4 +1,4 @@
-/* Cores */
+/* paleta de cores do site */
 :root {
   --cine-fundo: #0e0f14;
   --cine-superficie: #181a22;
@@ -7,7 +7,7 @@
   --cine-destaque: #f4b942;
   --cine-destaque-escuro: #d99a1c;
 
-  /* bootstrap */
+  /* sobrescrevendo variaveis padrao do bootstrap */
   --bs-body-bg: var(--cine-fundo);
   --bs-body-color: #eceef4;
   --bs-link-color: var(--cine-destaque);
@@ -20,7 +20,7 @@ body {
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* barra de navegar */
+/* barra de navegacao */
 .cine-navbar {
   background: rgba(14, 15, 20, 0.92);
   backdrop-filter: blur(8px);
@@ -52,7 +52,7 @@ body {
   color: var(--cine-destaque);
 }
 
-/* Index */
+/* banner principal da home */
 .cine-hero {
   padding: 4rem 0 3.5rem;
   text-align: center;
@@ -71,12 +71,7 @@ body {
   color: var(--cine-texto-suave);
 }
 
-.cine-busca {
-  max-width: 560px;
-  margin-inline: auto;
-}
-
-/* titulos */
+/* secoes e titulos */
 .cine-secao {
   padding: 3rem 0;
 }
@@ -89,7 +84,7 @@ body {
   border-left: 4px solid var(--cine-destaque);
 }
 
-/* botoes */
+/* botoes personalizados */
 .btn-cine {
   --bs-btn-color: #14151b;
   --bs-btn-bg: var(--cine-destaque);
@@ -114,7 +109,7 @@ body {
   font-weight: 600;
 }
 
-/* cards do filme */
+/* cards dos filmes */
 .filme-card {
   background: var(--cine-superficie);
   border: 1px solid var(--cine-borda);
@@ -129,6 +124,7 @@ body {
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 
+/* mantem a proporcao de poster mesmo sem imagem */
 .capa {
   position: relative;
   aspect-ratio: 2 / 3;
@@ -143,6 +139,7 @@ body {
   overflow: hidden;
 }
 
+/* mostra o nome do filme no fundo caso a foto falhe */
 .capa::before {
   content: attr(data-titulo);
 }
@@ -163,7 +160,7 @@ body {
   font-size: 1rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
-  /* limita o titulo a 2 linhas */
+  /* corta o titulo em no maximo 2 linhas pra nao desalinhar os cards */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
@@ -200,7 +197,7 @@ body {
   letter-spacing: 0.05em;
 }
 
-/* generos */
+/* tags de genero */
 .genero-link {
   display: inline-block;
   padding: 0.5rem 1.1rem;
@@ -219,7 +216,7 @@ body {
   color: #14151b;
 }
 
-/* snopse */
+/* tela de sinopse e detalhes */
 .detalhes-box {
   background: var(--cine-superficie);
   border: 1px solid var(--cine-borda);
@@ -241,7 +238,7 @@ body {
   margin-bottom: 0.15rem;
 }
 
-/* formulario */
+/* inputs e formularios */
 .form-control,
 .form-select {
   background-color: #101117;
@@ -278,7 +275,17 @@ body {
   color: var(--cine-texto-suave);
 }
 
-/* rodape da pagina */
+/* destaque visual quando um filme acaba de entrar */
+.filme-novo {
+  animation: filme-novo-brilho 2.5s ease-out;
+}
+
+@keyframes filme-novo-brilho {
+  0%, 40% { border-color: var(--cine-destaque); box-shadow: 0 0 18px rgba(244, 185, 66, 0.6); }
+  100% { box-shadow: none; }
+}
+
+/* rodape */
 .cine-rodape {
   border-top: 1px solid var(--cine-borda);
   color: var(--cine-texto-suave);
@@ -287,7 +294,7 @@ body {
   font-size: 0.9rem;
 }
 
-/* Ajustes para celular */
+/* ajustes pra tela pequena */
 @media (max-width: 575.98px) {
   .cine-hero { padding: 2.5rem 0 2.25rem; }
   .cine-secao { padding: 2rem 0; }
@@ -296,20 +303,34 @@ body {
   .filme-titulo { font-size: 0.9rem; }
 }
 
-/* login do administrador */
-.login-box {
-  max-width: 420px;
-  height: auto;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-/* previa da capa no cadastro */
-.previa-capa {
-  display: block;
-  max-width: 140px;
-  border-radius: 0.5rem;
+/* caixa de preview na tela de edicao */
+.preview-capa {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 2 / 3;
+  margin-inline: auto;
   border: 1px solid var(--cine-borda);
+  border-radius: 0.75rem;
+  background: linear-gradient(160deg, #2b2f45 0%, #14151f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--cine-texto-suave);
+  text-align: center;
+  padding: 1rem;
+}
+.preview-capa img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.preview-capa img[hidden],
+.preview-capa span[hidden] { display: none; }
+.detalhes-capa {
+  max-width: 320px;
+  border-radius: 0.5rem;
 }

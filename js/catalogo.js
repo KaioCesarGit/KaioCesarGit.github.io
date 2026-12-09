@@ -1,4 +1,4 @@
-// Montagem e atualização dos cards do catálogo.
+// monta os cards e preenche as secoes de destaque e catalogo
 function nomeGenero(id) {
     const genero = GENEROS.find(g => g.id === id);
     return genero ? genero.nome : "Outro";
@@ -21,6 +21,7 @@ function criarCardFilme(filme, novo) {
         imagem.src = filme.capa;
         imagem.alt = "Capa do filme " + filme.titulo;
         imagem.loading = "lazy";
+        // se o link da imagem quebrar remove a tag img e deixa so o titulo no fundo
         imagem.onerror = () => imagem.remove();
         capa.append(imagem);
     }
@@ -49,27 +50,36 @@ function criarCardFilme(filme, novo) {
     detalhes.className = "btn btn-outline-cine btn-sm";
     detalhes.href = "detalhes.html?id=" + encodeURIComponent(filme.id);
     detalhes.textContent = "Ver detalhes";
-    const editar = document.createElement("a");
-    editar.className = "btn btn-cine btn-sm";
-    editar.href = "editar.html?id=" + encodeURIComponent(filme.id);
-    editar.textContent = "Editar filme";
-    const excluir = document.createElement("button");
-    excluir.type = "button";
-    excluir.className = "btn btn-outline-danger btn-sm";
-    excluir.textContent = "Excluir";
-    excluir.addEventListener("click", () => {
-        if (!confirm('Deseja realmente excluir "' + filme.titulo + '"?')) return;
-        const restantes = obterFilmes().filter(f => String(f.id) !== String(filme.id));
-        if (salvarFilmes(restantes)) renderizarCatalogo();
-    });
+    botoes.append(detalhes);
 
-    botoes.append(detalhes, editar, excluir);
+    // botoes de editar e apagar so aparecem quando o admin ta ativo
+    if (ehAdmin()) {
+        const editar = document.createElement("a");
+        editar.className = "btn btn-cine btn-sm";
+        editar.href = "editar.html?id=" + encodeURIComponent(filme.id);
+        editar.textContent = "Editar filme";
+        botoes.append(editar);
+
+        const excluir = document.createElement("button");
+        excluir.type = "button";
+        excluir.className = "btn btn-outline-danger btn-sm";
+        excluir.textContent = "Excluir";
+        excluir.addEventListener("click", () => {
+            if (!ehAdmin()) return;
+            if (!confirm('Deseja realmente excluir "' + filme.titulo + '"?')) return;
+            const restantes = obterFilmes().filter(f => String(f.id) !== String(filme.id));
+            if (salvarFilmes(restantes)) renderizarCatalogo();
+        });
+        botoes.append(excluir);
+    }
+
     corpo.append(titulo, ano, badge, botoes);
     card.append(capa, corpo);
     col.append(card);
     return col;
 }
 
+// atualiza a tela toda vez que filtra ou exclui algum item
 function renderizarCatalogo(filmesExibidos) {
     const todos = obterFilmes();
     const destaques = document.getElementById("lista-destaques");

@@ -1,9 +1,10 @@
-// Pesquisa por título e filtro por gênero.
+// cuida da busca por nome e do filtro por categoria no catalogo
 document.addEventListener("DOMContentLoaded", () => {
     const busca = document.getElementById("buscaFilme");
     const genero = document.getElementById("genero");
     const limpar = document.getElementById("limparFiltros");
 
+    // cruza o texto digitado com o genero selecionado
     function aplicarFiltros() {
         const texto = busca.value.trim().toLocaleLowerCase();
         const categoria = genero.value;

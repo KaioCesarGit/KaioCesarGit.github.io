@@ -18,6 +18,7 @@
         <p>Altere as informações do filme e salve as modificações.</p>
         <form id="formEdicao" novalidate>
             <div class="row g-4">
+                <!-- campos de texto do filme -->
                 <div class="col-12 col-md-7">
                     <div class="mb-3"><label for="tituloEdicao" class="form-label">Nome do filme:</label><input id="tituloEdicao" class="form-control" required></div>
                     <div class="mb-3"><label for="anoEdicao" class="form-label">Ano de lançamento:</label><input id="anoEdicao" type="number" class="form-control" required></div>
@@ -29,6 +30,7 @@
                     <div class="mb-3"><label for="sinopseEdicao" class="form-label">Sinopse:</label><textarea id="sinopseEdicao" class="form-control" rows="5" required></textarea></div>
                     <div class="form-check mb-3"><input id="destaqueEdicao" type="checkbox" class="form-check-input"><label for="destaqueEdicao" class="form-check-label">Marcar como filme em destaque</label></div>
                 </div>
+                <!-- area pra trocar ou remover a capa -->
                 <div class="col-12 col-md-5">
                     <label class="form-label">Imagem atual / pré-visualização:</label>
                     <div class="preview-capa mb-3"><img id="previewCapa" alt="Pré-visualização da capa"><span id="semCapa">Sem imagem selecionada</span></div>
@@ -43,5 +45,5 @@
     </div>
 </div></main>
 <footer class="cine-rodape"><div class="container"><p class="mb-0">CINELOG - Catálogo de Filmes</p></div></footer>
-<script src="js/dados.js"></script><script src="js/armazenamento.js"></script><script src="js/edicao.js"></script>
+<script src="js/dados.js"></script><script src="js/armazenamento.js"></script><script src="js/admin.js"></script><script src="js/edicao.js"></script>
 </body></html>

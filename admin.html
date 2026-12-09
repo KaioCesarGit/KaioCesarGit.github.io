@@ -1,128 +1,73 @@
 <!DOCTYPE html>
 <html lang="pt-br" data-bs-theme="dark">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CINELOG - Administração</title>
-    <!-- Bootstrap 5 (layout) -->
+    <title>Modo administrador - CINELOG</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Estilos próprios (carregado depois do Bootstrap para poder sobrescrevê-lo) -->
     <link href="css/estilos.css" rel="stylesheet">
 </head>
-
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg sticky-top cine-navbar">
-            <div class="container">
-                <a class="navbar-brand cine-marca" href="index.html#inicio">
-                    CINELOG
-                    <small>Catálogo de filmes</small>
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false"
-                    aria-label="Abrir menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="menuPrincipal">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="index.html#inicio">Início</a></li>
-                        <li class="nav-item"><a class="nav-link" href="index.html#catalogo">Catálogo</a></li>
-                        <li class="nav-item"><a class="nav-link" href="index.html#generos">Gêneros</a></li>
-                        <li class="nav-item"><a class="nav-link" href="index.html#destaques">Destaques</a></li>
-                        <li class="nav-item"><a class="nav-link" href="index.html#administracao">Administração</a></li>
-                    </ul>
+<header><nav class="navbar cine-navbar"><div class="container">
+    <a class="navbar-brand cine-marca" href="index.html">CINELOG<small>Catálogo de filmes</small></a>
+    <a href="index.html#catalogo" class="btn btn-outline-cine btn-sm">Voltar ao catálogo</a>
+</div></nav></header>
+<main class="cine-secao"><div class="container">
+    <h2 class="cine-titulo">Modo Administrador</h2>
+    <div class="admin-box">
+        <!-- tela de senha -->
+        <div id="areaLogin">
+            <p>Informe a senha para liberar a exclusão de filmes no catálogo.</p>
+            <form id="formAdmin" novalidate>
+                <div class="mb-3">
+                    <label for="senhaAdmin" class="form-label">Senha:</label>
+                    <input type="password" class="form-control" id="senhaAdmin" autocomplete="current-password">
+                    <div class="invalid-feedback">Senha incorreta.</div>
                 </div>
+                <button type="submit" class="btn btn-cine">Entrar</button>
+            </form>
+        </div>
+        <!-- tela quando ja ta logado -->
+        <div id="areaLogado" hidden>
+            <p>Você está no modo administrador. Os botões "Excluir" aparecem nos cards do catálogo.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="index.html#catalogo" class="btn btn-cine">Ir para o catálogo</a>
+                <button type="button" id="sairAdmin" class="btn btn-outline-cine">Sair do modo admin</button>
             </div>
-        </nav>
-    </header>
-    <main class="cine-secao">
-        <div class="container">
-
-            <!-- tela de login -->
-            <section id="area-login" hidden>
-                <h2 class="cine-titulo">Login do Administrador</h2>
-                <div class="admin-box login-box">
-                    <p>Entre para cadastrar filmes no catálogo.</p>
-                    <form id="formLogin" novalidate>
-                        <div class="mb-3">
-                            <label for="loginUsuario" class="form-label">Usuário:</label>
-                            <input type="text" class="form-control" id="loginUsuario" autocomplete="username">
-                        </div>
-                        <div class="mb-3">
-                            <label for="loginSenha" class="form-label">Senha:</label>
-                            <input type="password" class="form-control" id="loginSenha" autocomplete="current-password">
-                        </div>
-                        <button type="submit" class="btn btn-cine w-100">Entrar</button>
-                        <div id="retornoLogin" class="mt-3" role="alert" aria-live="polite"></div>
-                    </form>
-                </div>
-            </section>
-
-            <!-- painel admin -->
-            <section id="area-admin" hidden>
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                    <h2 class="cine-titulo mb-0">Administração de Filmes</h2>
-                    <button type="button" id="btnSair" class="btn btn-outline-cine btn-sm">Sair</button>
-                </div>
-
-                <div class="admin-box">
-                    <h3>Cadastrar Filme</h3>
-                    <form id="formCadastro" class="row g-3" novalidate>
-                        <div class="col-12 col-md-8">
-                            <label for="titulo" class="form-label">Título:</label>
-                            <input type="text" class="form-control" id="titulo">
-                            <div class="invalid-feedback">Informe o título (mínimo de 2 caracteres).</div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <label for="ano" class="form-label">Ano de lançamento:</label>
-                            <input type="number" class="form-control" id="ano" min="1888">
-                            <div class="invalid-feedback">Informe um ano entre 1888 e o ano atual.</div>
-                        </div>
-                        <div class="col-12">
-                            <label for="categoria" class="form-label">Gênero:</label>
-                            <select id="categoria" class="form-select">
-                                <option value="">Selecione um gênero</option>
-                            </select>
-                            <div class="invalid-feedback">Selecione o gênero.</div>
-                        </div>
-                        <div class="col-12">
-                            <label for="sinopse" class="form-label">Sinopse:</label>
-                            <textarea class="form-control" id="sinopse" rows="4"></textarea>
-                            <div class="invalid-feedback">A sinopse deve ter pelo menos 10 caracteres.</div>
-                        </div>
-                        <div class="col-12">
-                            <label for="capa" class="form-label">Imagem da capa (opcional):</label>
-                            <input type="file" class="form-control" id="capa" accept="image/*">
-                            <div class="invalid-feedback">Escolha um arquivo de imagem válido (JPG, PNG, WEBP...).</div>
-                            <img id="previaCapa" class="previa-capa mt-2" alt="Prévia da capa escolhida" hidden>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="destaque">
-                                <label class="form-check-label" for="destaque">Exibir em destaque na página inicial</label>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <button type="submit" class="btn btn-cine px-4">Cadastrar Filme</button>
-                            <div id="retornoCadastro" class="mt-3" role="alert" aria-live="polite"></div>
-                        </div>
-                    </form>
-                </div>
-            </section>
-
         </div>
-    </main>
-    <footer class="cine-rodape">
-        <div class="container">
-            <p class="mb-0">CINELOG - Catálogo de Filmes</p>
-        </div>
-    </footer>
+    </div>
+</div></main>
+<footer class="cine-rodape"><div class="container"><p class="mb-0">CINELOG - Catálogo de Filmes</p></div></footer>
+<script src="js/admin.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const login = document.getElementById("areaLogin");
+    const logado = document.getElementById("areaLogado");
+    const senha = document.getElementById("senhaAdmin");
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/dados.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/admin.js"></script>
+    // alterna entre form de login e opcoes de admin
+    function atualizar() {
+        login.hidden = ehAdmin();
+        logado.hidden = !ehAdmin();
+    }
+    atualizar();
+
+    document.getElementById("formAdmin").addEventListener("submit", event => {
+        event.preventDefault();
+        if (entrarAdmin(senha.value)) {
+            window.location.href = "index.html#catalogo";
+        } else {
+            senha.classList.add("is-invalid");
+        }
+    });
+    // tira o erro assim que a pessoa digita de novo
+    senha.addEventListener("input", () => senha.classList.remove("is-invalid"));
+
+    document.getElementById("sairAdmin").addEventListener("click", () => {
+        sairAdmin();
+        atualizar();
+    });
+});
+</script>
 </body>
-
 </html>

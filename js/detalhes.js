@@ -1,4 +1,4 @@
-// Exibe as informações completas do filme selecionado.
+// pega o id da url e monta a pagina com a sinopse completa
 document.addEventListener("DOMContentLoaded", () => {
     const id = new URLSearchParams(window.location.search).get("id");
     const filme = buscarFilme(id);
@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
         area.innerHTML = '<p class="text-warning">Filme não encontrado. <a href="index.html">Voltar ao catálogo</a>.</p>';
         return;
     }
+
     const linha = document.createElement("div");
     linha.className = "row g-4 align-items-start";
     const colunaImagem = document.createElement("div");
@@ -22,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
         capa.append(img);
     }
     colunaImagem.append(capa);
+
     const colunaTexto = document.createElement("div");
     colunaTexto.className = "col-12 col-md-8";
     const titulo = document.createElement("h1");
@@ -38,11 +40,15 @@ document.addEventListener("DOMContentLoaded", () => {
     rotulo.textContent = "Sinopse";
     const sinopse = document.createElement("p");
     sinopse.textContent = filme.sinopse;
+
+    // atalho pra editar direto da tela de detalhes se estiver como admin
     const editar = document.createElement("a");
     editar.href = "editar.html?id=" + encodeURIComponent(filme.id);
     editar.className = "btn btn-cine mt-3";
     editar.textContent = "Editar filme";
-    colunaTexto.append(titulo, ano, genero, rotulo, sinopse, editar);
+
+    colunaTexto.append(titulo, ano, genero, rotulo, sinopse);
+    if (ehAdmin()) colunaTexto.append(editar);
     linha.append(colunaImagem, colunaTexto);
     area.append(linha);
 });

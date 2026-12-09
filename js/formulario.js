@@ -1,7 +1,7 @@
-// Validação e cadastro de novos filmes.
+// validacao e envio do formulario de cadastro de filmes
 document.addEventListener("DOMContentLoaded", () => {
     const formulario = document.getElementById("formFilme");
-    if (!formulario) return;
+    if (!formulario || !ehAdmin()) return;
 
     formulario.addEventListener("submit", event => {
         event.preventDefault();
@@ -12,6 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const capa = document.getElementById("capaFilme");
         const retorno = document.getElementById("retornoFormulario");
         const anoAtual = new Date().getFullYear();
+
+        // 1888 e o ano do primeiro filme registrado na historia
         const campos = [
             [titulo, titulo.value.trim().length >= 2],
             [ano, ano.value !== "" && Number(ano.value) >= 1888 && Number(ano.value) <= anoAtual],
@@ -25,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!ok) valido = false;
         });
 
+        // a capa e opcional mas se preencher tem que ser link valido
         if (capa.value.trim() && !/^https?:\/\//i.test(capa.value.trim())) {
             capa.classList.add("is-invalid");
             valido = false;
@@ -51,6 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
         filmes.push(filme);
         if (!salvarFilmes(filmes)) return;
 
+        // manda direto pra tela de edicao caso queira subir imagem do pc
         retorno.textContent = "Filme adicionado! Abrindo a edição...";
         retorno.className = "alert alert-success mt-3";
         window.location.href = "editar.html?id=" + filme.id;

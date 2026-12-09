@@ -1,5 +1,6 @@
-// Carrega os dados, permite trocar a capa e salva as alterações.
+// logica da tela de edicao e troca de capa do filme
 document.addEventListener("DOMContentLoaded", () => {
+    if (!ehAdmin()) { exigirAdmin(); return; }
     const id = new URLSearchParams(window.location.search).get("id");
     const filme = buscarFilme(id);
     const formulario = document.getElementById("formEdicao");
@@ -20,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const semCapa = document.getElementById("semCapa");
     let imagemAtual = filme.capa || "";
 
+    // preenche os inputs com o que ja tava salvo
     titulo.value = filme.titulo;
     ano.value = filme.ano;
     genero.value = filme.genero;
@@ -39,6 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     mostrarPreview(imagemAtual);
 
+    // converte o arquivo escolhido do pc pra base64 pra guardar no localstorage
     arquivo.addEventListener("change", () => {
         const file = arquivo.files[0];
         if (!file) return;
@@ -55,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
         leitor.readAsDataURL(file);
     });
 
+    // se colar uma url limpa o campo de arquivo local
     url.addEventListener("input", () => {
         if (url.value.trim()) {
             arquivo.value = "";

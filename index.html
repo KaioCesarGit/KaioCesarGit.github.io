@@ -8,6 +8,7 @@
     <link href="css/estilos.css" rel="stylesheet">
 </head>
 <body>
+<!-- barra superior fixa com links de navegacao -->
 <header>
     <nav class="navbar navbar-expand-lg sticky-top cine-navbar">
         <div class="container">
@@ -19,7 +20,9 @@
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="#destaques">Destaques</a></li>
                     <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#sugerir-filme">Adicionar filme</a></li>
+                    <!-- so aparece quando entra no modo admin -->
+                    <li class="nav-item" data-somente-admin hidden><a class="nav-link" href="#sugerir-filme">Adicionar filme</a></li>
+                    <li class="nav-item"><a class="nav-link" id="linkAdmin" href="admin.html">Admin</a></li>
                 </ul>
             </div>
         </div>
@@ -29,13 +32,11 @@
     <section class="cine-hero">
         <div class="container">
             <h2>Encontre seu próximo filme favorito</h2>
-            <p>Explore o catálogo do CINELOG e descubra novas histórias.</p>
-            <div class="cine-busca">
-                <input type="search" id="buscaFilme" class="form-control" placeholder="Pesquisar filme pelo nome...">
-            </div>
+            <p class="mb-0">Explore o catálogo do CINELOG e descubra novas histórias.</p>
         </div>
     </section>
 
+    <!-- area dos filmes marcados como destaque -->
     <section id="destaques" class="cine-secao">
         <div class="container">
             <h2 class="cine-titulo">Filmes em Destaque</h2>
@@ -43,11 +44,16 @@
         </div>
     </section>
 
+    <!-- lista completa com busca por nome e filtro de genero -->
     <section id="catalogo" class="cine-secao">
         <div class="container">
             <h2 class="cine-titulo">Catálogo de Filmes</h2>
             <div class="row g-2 align-items-end mb-4">
-                <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+                <div class="col-12 col-md-6 col-lg-5">
+                    <label for="buscaFilme" class="form-label">Pesquisar filme:</label>
+                    <input type="search" id="buscaFilme" class="form-control" placeholder="Pesquisar filme pelo nome...">
+                </div>
+                <div class="col-12 col-sm-8 col-md-4 col-lg-4">
                     <label for="genero" class="form-label">Filtrar por gênero:</label>
                     <select id="genero" class="form-select">
                         <option value="">Todos os gêneros</option>
@@ -59,7 +65,7 @@
                         <option value="ficcao">Ficção Científica</option>
                     </select>
                 </div>
-                <div class="col-12 col-sm-4 col-md-auto">
+                <div class="col-12 col-sm-4 col-md-2 col-lg-auto">
                     <button type="button" id="limparFiltros" class="btn btn-outline-cine w-100">Limpar filtros</button>
                 </div>
             </div>
@@ -68,7 +74,8 @@
         </div>
     </section>
 
-    <section id="sugerir-filme" class="cine-secao">
+    <!-- formulario pra cadastrar filme novo -->
+    <section id="sugerir-filme" class="cine-secao" data-somente-admin hidden>
         <div class="container">
             <h2 class="cine-titulo">Adicionar um Filme</h2>
             <div class="admin-box">
@@ -112,8 +119,10 @@
 </main>
 <footer class="cine-rodape"><div class="container"><p class="mb-0">CINELOG - Catálogo de Filmes</p></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- ordem dos scripts importa pq um depende do outro -->
 <script src="js/dados.js"></script>
 <script src="js/armazenamento.js"></script>
+<script src="js/admin.js"></script>
 <script src="js/catalogo.js"></script>
 <script src="js/filtros.js"></script>
 <script src="js/formulario.js"></script>

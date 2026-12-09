@@ -1,8 +1,6 @@
-// dados dos filmes para cartazes
- 
+// lista base de generos e filmes iniciais do sistema
 const CHAVE_FILMES = "catalogo_filmes";
- 
-// categorias
+
 const GENEROS = [
   { id: "acao",     nome: "Ação" },
   { id: "comedia",  nome: "Comédia" },
@@ -11,8 +9,8 @@ const GENEROS = [
   { id: "aventura", nome: "Aventura" },
   { id: "ficcao",   nome: "Ficção Científica" }
 ];
- 
-// filmes iniciais
+
+// filmes que ja vem cadastrados na primeira vez que abre o site
 const FILMES_INICIAIS = [
   { id: 1,  titulo: "Mad Max: Estrada da Fúria", ano: 2015, genero: "acao",
     sinopse: "Em um deserto pós-apocalíptico, uma guerreira foge de um tirano levando um grupo de mulheres, e um andarilho solitário acaba se juntando à fuga.",
@@ -39,7 +37,3 @@ const FILMES_INICIAIS = [
     sinopse: "Uma família vive em silêncio absoluto para não atrair criaturas que caçam pelo som.",
     capa: "img/capa8.jpg", destaque: false }
 ];
- 
-// funções
-
-
